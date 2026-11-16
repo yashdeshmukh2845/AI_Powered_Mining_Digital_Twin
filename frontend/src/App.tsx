@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopBar } from './components/layout/TopBar';
 import { DemoBanner } from './components/layout/DemoBanner';
+import { AuthPage } from './pages/AuthPage';
 import { Overview } from './pages/Overview';
 import { MineMapPage } from './pages/MineMapPage';
 import { ReserveIntelligence } from './pages/ReserveIntelligence';
@@ -15,12 +16,33 @@ import { ReportsSettings } from './pages/ReportsSettings';
 import { SatelliteIntelligence } from './pages/SatelliteIntelligence';
 import { EquipmentHealth } from './pages/EquipmentHealth';
 import { SpaceDataValue } from './pages/SpaceDataValue';
-import type { DashboardSummary, Borehole, OreBlock, ForecastItem, Recommendation } from './types';
+import type { DashboardSummary, Borehole, OreBlock, ForecastItem, Recommendation, AuthUser } from './types';
 import { api } from './services/api';
 
 export function App() {
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
+    try {
+      const saved = localStorage.getItem('moil_auth_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
   const [activeTab, setActiveTab] = useState<string>('overview');
-  const [selectedMineId, setSelectedMineId] = useState<string>('MINE-001');
+  const [selectedMineId, setSelectedMineId] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem('moil_auth_user');
+      if (saved) {
+        const u = JSON.parse(saved);
+        if (u.mine_id) return u.mine_id;
+      }
+    } catch {
+      // fallback
+    }
+    return 'MINE-001';
+  });
+
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [isDemoMode, setIsDemoMode] = useState<boolean>(false);
   const [boreholes, setBoreholes] = useState<Borehole[]>([]);
@@ -33,7 +55,31 @@ export function App() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
+  const handleLoginSuccess = (user: AuthUser, token: string) => {
+    setCurrentUser(user);
+    try {
+      localStorage.setItem('moil_auth_user', JSON.stringify(user));
+      localStorage.setItem('moil_auth_token', token);
+    } catch (e) {
+      console.warn('LocalStorage error:', e);
+    }
+    if (user.mine_id) {
+      setSelectedMineId(user.mine_id);
+    }
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    try {
+      localStorage.removeItem('moil_auth_user');
+      localStorage.removeItem('moil_auth_token');
+    } catch (e) {
+      console.warn('LocalStorage error:', e);
+    }
+  };
+
   const loadData = async (mineId: string) => {
+    if (!currentUser) return;
     setIsLoading(true);
     setErrorMessage(null);
     try {
@@ -70,8 +116,10 @@ export function App() {
   };
 
   useEffect(() => {
-    loadData(selectedMineId);
-  }, [selectedMineId]);
+    if (currentUser) {
+      loadData(selectedMineId);
+    }
+  }, [selectedMineId, currentUser]);
 
   const handleRefreshForecast = async (days: number) => {
     try {
@@ -91,6 +139,11 @@ export function App() {
     }
   };
 
+  // If unauthenticated, display the full-page login/register portal
+  if (!currentUser) {
+    return <AuthPage onLoginSuccess={handleLoginSuccess} />;
+  }
+
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col font-sans">
       <DemoBanner
@@ -109,6 +162,8 @@ export function App() {
             lastUpdated={summary?.last_updated || ''}
             onRefresh={() => loadData(selectedMineId)}
             isLoading={isLoading}
+            currentUser={currentUser}
+            onLogout={handleLogout}
           />
 
           {errorMessage && (

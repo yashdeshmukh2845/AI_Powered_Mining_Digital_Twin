@@ -329,3 +329,124 @@ class GeostatisticsService:
         """
         bm = cls.generate_or_get_block_model()
         return [b for b in bm["blocks"] if abs(b["y_m"] - y_coord) <= tolerance]
+
+    @classmethod
+    def probe_point(cls, lat: float, lon: float, elevation: float = 300.0, mine_id: str = "MINE-001") -> Dict[str, Any]:
+        """
+        Evaluates manganese ore availability, grade, depth, and JORC category
+        for any arbitrary geographic coordinate (lat, lon) clicked on the mine map.
+        """
+        mine_info = settings.MINES.get(mine_id, settings.MINES["MINE-001"])
+        ref_lat = mine_info.get("latitude", 21.5342)
+        ref_lon = mine_info.get("longitude", 79.6915)
+
+        lat_m_per_deg = 111320.0
+        lon_m_per_deg = 111320.0 * math.cos(math.radians(ref_lat))
+        x_m = (lon - ref_lon) * lon_m_per_deg
+        y_m = (lat - ref_lat) * lat_m_per_deg
+
+        radial_dist = math.sqrt(x_m**2 + y_m**2)
+        is_inside_lease = radial_dist <= 1650.0  # Lease radius ~1.65 km
+
+        # Check nearest borehole
+        drillholes = cls.get_composited_drillholes()
+        nearest_bh = None
+        min_bh_dist = 999999.0
+        if not drillholes.empty:
+            for _, r in drillholes.iterrows():
+                d = math.sqrt((r['x_m'] - x_m)**2 + (r['y_m'] - y_m)**2)
+                if d < min_bh_dist:
+                    min_bh_dist = d
+                    nearest_bh = {
+                        "borehole_id": str(r.get("borehole_id", "BH-UNK")),
+                        "distance_m": round(float(d), 1),
+                        "latitude": round(float(r.get("latitude", 0.0)), 5),
+                        "longitude": round(float(r.get("longitude", 0.0)), 5),
+                        "collar_elevation_m": round(float(r.get("elevation", 320.0)), 1),
+                        "total_depth_m": round(float(r.get("total_depth", 65.0)), 1),
+                        "intercepted_mn_grade_pct": round(float(r.get("mn_grade", 0.0)), 2),
+                        "lithology": str(r.get("lithology", "Gondite Ore"))
+                    }
+
+        # Check block model
+        bm = cls.generate_or_get_block_model()
+        blocks = bm.get("blocks", [])
+
+        # Find blocks in this spatial column (dx=60m, dy=60m)
+        col_blocks = [b for b in blocks if abs(b["x_m"] - x_m) <= 45.0 and abs(b["y_m"] - y_m) <= 45.0]
+
+        if not col_blocks and blocks:
+            nearest_blk = min(blocks, key=lambda b: math.sqrt((b["x_m"] - x_m)**2 + (b["y_m"] - y_m)**2))
+            col_blocks = [nearest_blk]
+
+        best_block = max(col_blocks, key=lambda b: b["est_mn_grade_pct"]) if col_blocks else {
+            "est_mn_grade_pct": 2.0, "est_fe_grade_pct": 6.0, "est_sio2_grade_pct": 60.0,
+            "kriging_variance": 120.0, "jorc_category": "Exploration Target"
+        }
+
+        est_mn = best_block["est_mn_grade_pct"]
+        est_fe = best_block["est_fe_grade_pct"]
+        est_sio2 = best_block["est_sio2_grade_pct"]
+        krige_var = best_block["kriging_variance"]
+        jorc = best_block["jorc_category"]
+
+        ore_present = is_inside_lease and est_mn >= 15.0
+
+        if not is_inside_lease:
+            availability_status = "Outside Mine Lease Boundary"
+            category_color = "slate"
+            recommendation = "Zone lies outside MOIL Dongri Buzurg active lease boundary."
+        elif est_mn >= 35.0:
+            availability_status = "High-Grade Manganese Ore Available (Ferromanganese / Battery Grade)"
+            category_color = "purple"
+            recommendation = "High-grade gondite ore identified. Priority extraction target for shovel-truck dispatch."
+        elif est_mn >= 25.0:
+            availability_status = "Medium-Grade Manganese Ore (Standard Blast Feed)"
+            category_color = "amber"
+            recommendation = "Standard Run-of-Mine ore. Ideal for blending at primary crusher circuit (target >= 30% Mn)."
+        elif est_mn >= 15.0:
+            availability_status = "Low-Grade Mineralized Ore (Beneficiation Grade)"
+            category_color = "blue"
+            recommendation = "Low-grade manganese zone. Requires heavy-media separation or jigging/tabling plant."
+        else:
+            availability_status = "Barren Overburden / Country Rock (Mica Schist & Quartzite)"
+            category_color = "gray"
+            recommendation = "Sub-economic or waste rock. Stripping overburden required to reach deeper mineralized horizon."
+
+        benches_profile = []
+        for b in sorted(col_blocks, key=lambda x: x["bench_elevation_m"], reverse=True):
+            benches_profile.append({
+                "bench_elevation_m": b["bench_elevation_m"],
+                "est_mn_grade_pct": b["est_mn_grade_pct"],
+                "jorc_category": b["jorc_category"],
+                "is_ore": b["est_mn_grade_pct"] >= 15.0
+            })
+
+        top_ore_bench = next((b["bench_elevation_m"] for b in benches_profile if b["is_ore"]), None)
+        surface_elev = 350.0
+        depth_to_ore_m = round(surface_elev - top_ore_bench, 1) if top_ore_bench else 45.0
+        ore_benches_count = sum(1 for b in benches_profile if b["is_ore"])
+        ore_thickness_m = round(ore_benches_count * 10.0, 1) if ore_benches_count > 0 else 0.0
+
+        return {
+            "query_coordinates": {"latitude": round(lat, 5), "longitude": round(lon, 5)},
+            "metric_coordinates_m": {"x_m": round(x_m, 1), "y_m": round(y_m, 1)},
+            "mine_id": mine_id,
+            "mine_name": mine_info.get("name", "Dongri Buzurg Manganese Mine"),
+            "is_inside_lease": is_inside_lease,
+            "ore_present": ore_present,
+            "availability_status": availability_status,
+            "category_color": category_color,
+            "estimated_mn_grade_pct": round(est_mn, 2),
+            "estimated_fe_grade_pct": round(est_fe, 2),
+            "estimated_sio2_grade_pct": round(est_sio2, 2),
+            "kriging_variance": round(krige_var, 2),
+            "jorc_resource_category": jorc,
+            "estimated_overburden_depth_m": depth_to_ore_m,
+            "estimated_ore_thickness_m": ore_thickness_m,
+            "nearest_borehole": nearest_bh,
+            "benches_profile": benches_profile,
+            "geological_formation": "Dongri Buzurg Gondite Ore Belt (Mansar Formation)",
+            "recommendation": recommendation,
+            "disclaimer": "Estimates derived via 3D Ordinary Kriging from core assays. Field drilling confirmation required."
+        }

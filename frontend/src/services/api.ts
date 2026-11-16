@@ -3,7 +3,8 @@ import type {
   ExplanationResponse, Recommendation, SimulationRequestParams,
   SimulationResult, SavedScenario, ReserveEstimate, ModelStatus, DataImportRecord,
   EquipmentRiskResponse, AblationStudyResult, BlockModelResponse, BlockModelBlock,
-  VariogramResponse, DispatchOptimizationResult, BlastingScheduleResult
+  VariogramResponse, DispatchOptimizationResult, BlastingScheduleResult,
+  AuthUser, LoginCredentials, SignUpCredentials
 } from '../types';
 
 const API_BASE = '/api';
@@ -40,6 +41,7 @@ export const api = {
   getBlockModelSlice: (elevation = 300.0) => fetchJson<BlockModelBlock[]>(`/reserves/block-model/slice?elevation=${elevation}`),
   getBlockModelCrossSection: (yCoord = 0.0, tolerance = 35.0) => fetchJson<BlockModelBlock[]>(`/reserves/block-model/cross-section?y_coord=${yCoord}&tolerance=${tolerance}`),
   getVariogram: (variable = 'mn_grade') => fetchJson<VariogramResponse>(`/reserves/variogram?variable=${variable}`),
+  probeGeologyPoint: (lat: number, lon: number, mineId = 'MINE-001') => fetchJson<any>(`/geology/probe?lat=${lat}&lon=${lon}&mine_id=${mineId}`),
 
   // Reserves & Forecasting
   estimateReserves: (mineId = 'MINE-001', bulkDensity = 3.4, cutoffGrade = 15.0) =>
@@ -147,5 +149,20 @@ export const api = {
     }),
   getModelStatus: () => fetchJson<ModelStatus>('/models/status'),
   getModelMetrics: () => fetchJson<any>('/models/metrics'),
-  getReportSummary: (format = 'json') => `${API_BASE}/reports/summary?format=${format}`
+  getReportSummary: (format = 'json') => `${API_BASE}/reports/summary?format=${format}`,
+
+  // Authentication & Personnel Access Control
+  login: (credentials: LoginCredentials) =>
+    fetchJson<{ success: boolean; token: string; user: AuthUser }>('/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(credentials)
+    }),
+  signup: (credentials: SignUpCredentials) =>
+    fetchJson<{ success: boolean; token: string; user: AuthUser }>('/auth/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(credentials)
+    }),
+  getDemoUsers: () => fetchJson<AuthUser[]>('/auth/demo-users')
 };

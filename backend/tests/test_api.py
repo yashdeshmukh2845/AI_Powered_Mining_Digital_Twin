@@ -131,3 +131,39 @@ def test_reports_summary_csv_and_pdf():
     pdf_res = client.get("/api/reports/summary?format=pdf")
     assert pdf_res.status_code == 200
     assert pdf_res.headers["content-type"] == "application/pdf"
+
+def test_auth_endpoints():
+    # 1. Get demo personas
+    demo_res = client.get("/api/auth/demo-users")
+    assert demo_res.status_code == 200
+    users = demo_res.json()
+    assert len(users) >= 4
+    assert any(u["name"] == "Yash Deshmukh" for u in users)
+
+    # 2. Login with known demo user
+    login_res = client.post("/api/auth/login", json={
+        "email_or_emp_id": "yash.deshmukh242@vit.edu",
+        "password": "moil@2026"
+    })
+    assert login_res.status_code == 200
+    login_data = login_res.json()
+    assert login_data["success"] is True
+    assert "token" in login_data
+    assert login_data["user"]["name"] == "Yash Deshmukh"
+    assert login_data["user"]["role"] == "Senior Mine Planning Engineer"
+
+    # 3. Sign up new personnel
+    signup_res = client.post("/api/auth/signup", json={
+        "name": "Arun Kulkarni",
+        "email": "arun.kulkarni@moil.nic.in",
+        "employee_id": "MOIL-ENG-998877",
+        "role": "Assistant Mine Manager",
+        "department": "Mine Operations",
+        "mine_id": "MINE-001"
+    })
+    assert signup_res.status_code == 200
+    signup_data = signup_res.json()
+    assert signup_data["success"] is True
+    assert signup_data["user"]["name"] == "Arun Kulkarni"
+    assert signup_data["user"]["avatar_initials"] == "AK"
+

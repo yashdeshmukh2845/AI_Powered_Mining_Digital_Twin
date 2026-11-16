@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   RefreshCw, Database, CheckCircle2, User, Clock, HardHat,
-  Bell, AlertTriangle, ShieldAlert, X, ChevronDown, Globe2
+  Bell, AlertTriangle, ShieldAlert, X, ChevronDown, Globe2,
+  LogOut, Shield, Building
 } from 'lucide-react';
-import type { Mine } from '../../types';
+import type { Mine, AuthUser } from '../../types';
 import { api } from '../../services/api';
 
 interface TopBarProps {
@@ -12,6 +13,8 @@ interface TopBarProps {
   lastUpdated: string;
   onRefresh: () => void;
   isLoading: boolean;
+  currentUser?: AuthUser | null;
+  onLogout?: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -19,11 +22,25 @@ export const TopBar: React.FC<TopBarProps> = ({
   onMineChange,
   lastUpdated,
   onRefresh,
-  isLoading
+  isLoading,
+  currentUser,
+  onLogout
 }) => {
   const [alerts, setAlerts] = useState<any[]>([]);
   const [showAlerts, setShowAlerts] = useState<boolean>(false);
+  const [showProfileMenu, setShowProfileMenu] = useState<boolean>(false);
   const [language, setLanguage] = useState<string>('en');
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+        setShowProfileMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const loadAlerts = async () => {
     try {
@@ -163,15 +180,75 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         <div className="h-6 w-px bg-slate-800" />
 
-        {/* User Profile */}
-        <div className="flex items-center gap-2 text-slate-300">
-          <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-500 font-bold">
-            <User className="w-4 h-4" />
-          </div>
-          <div className="hidden lg:block text-left">
-            <p className="text-xs font-semibold text-slate-200 leading-none">Senior Mine Engineer</p>
-            <p className="text-[10px] text-slate-400 leading-none mt-1">MOIL Analytics Division</p>
-          </div>
+        {/* User Profile & Session Controls */}
+        <div className="relative" ref={profileMenuRef}>
+          <button
+            onClick={() => setShowProfileMenu(!showProfileMenu)}
+            className="flex items-center gap-2.5 p-1.5 rounded-xl hover:bg-slate-800/80 transition text-left focus:outline-none"
+          >
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-600 to-amber-400 border border-amber-500/40 flex items-center justify-center text-slate-950 font-black text-xs shadow-sm">
+              {currentUser?.avatar_initials || (currentUser?.name ? currentUser.name.slice(0, 2).toUpperCase() : 'ME')}
+            </div>
+            <div className="hidden lg:block text-left">
+              <p className="text-xs font-semibold text-slate-200 leading-none truncate max-w-[140px]">
+                {currentUser?.name || 'Senior Mine Engineer'}
+              </p>
+              <p className="text-[10px] text-amber-400/90 leading-none mt-1 truncate max-w-[140px]">
+                {currentUser?.role || 'MOIL Analytics'}
+              </p>
+            </div>
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
+          </button>
+
+          {/* Profile Dropdown Menu */}
+          {showProfileMenu && (
+            <div className="absolute right-0 mt-2 w-72 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-3 z-50 text-xs space-y-3">
+              <div className="border-b border-slate-800 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-slate-950 font-black text-sm">
+                    {currentUser?.avatar_initials || (currentUser?.name ? currentUser.name.slice(0, 2).toUpperCase() : 'ME')}
+                  </div>
+                  <div className="overflow-hidden">
+                    <p className="font-bold text-white text-xs truncate">{currentUser?.name || 'Active Personnel'}</p>
+                    <p className="text-[11px] text-slate-400 truncate">{currentUser?.email || 'engineer@moil.nic.in'}</p>
+                    <span className="inline-block mt-0.5 text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                      ID: {currentUser?.employee_id || 'MOIL-12413413'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-1.5 text-slate-300">
+                <div className="flex items-center justify-between py-1 px-2 rounded-lg bg-slate-800/40 text-[11px]">
+                  <span className="text-slate-400">Department:</span>
+                  <span className="font-semibold text-slate-200 truncate ml-2">{currentUser?.department || 'Operations'}</span>
+                </div>
+                <div className="flex items-center justify-between py-1 px-2 rounded-lg bg-slate-800/40 text-[11px]">
+                  <span className="text-slate-400">Lease:</span>
+                  <span className="font-semibold text-slate-200 truncate ml-2">{currentUser?.mine_name || 'Dongri Buzurg'}</span>
+                </div>
+                <div className="flex items-center justify-between py-1 px-2 rounded-lg bg-slate-800/40 text-[11px]">
+                  <span className="text-slate-400">Clearance:</span>
+                  <span className="font-semibold text-emerald-400 uppercase text-[10px] tracking-wide">DGMS Level 4 Verified</span>
+                </div>
+              </div>
+
+              {onLogout && (
+                <div className="border-t border-slate-800 pt-2">
+                  <button
+                    onClick={() => {
+                      setShowProfileMenu(false);
+                      onLogout();
+                    }}
+                    className="w-full py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs flex items-center justify-center gap-2 transition border border-rose-500/30"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Sign Out of Terminal</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </header>

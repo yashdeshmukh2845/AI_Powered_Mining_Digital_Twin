@@ -631,6 +631,20 @@ def get_block_model_cross_section(y_coord: float = 0.0, tolerance: float = 35.0)
 def get_variogram(variable: str = "mn_grade"):
     return GeostatisticsService.compute_variogram(variable)
 
+@router.get("/geology/probe")
+def probe_geology_point(
+    lat: float,
+    lon: float,
+    elevation: float = 300.0,
+    mine_id: str = "MINE-001"
+):
+    """
+    Evaluates manganese ore availability, grade, depth, and JORC classification
+    at any arbitrary geographic coordinate clicked on the map.
+    """
+    return GeostatisticsService.probe_point(lat=lat, lon=lon, elevation=elevation, mine_id=mine_id)
+
+
 # 12. Time-Aware Production Horizon Forecast (P10, P50, P90 Quantiles)
 @router.get("/production/forecast")
 def get_production_forecast(mine_id: str = "MINE-001", horizon_days: int = 14, db: Session = Depends(get_db)):
@@ -854,4 +868,131 @@ def get_operational_alerts(mine_id: str = "MINE-001", db: Session = Depends(get_
         })
         
     return alerts
+
+
+# ==========================================
+# Authentication & Personnel Access Control
+# ==========================================
+
+DEMO_USERS = [
+    {
+        "id": "USR-001",
+        "name": "Yash Deshmukh",
+        "email": "yash.deshmukh242@vit.edu",
+        "employee_id": "MOIL-ENG-12413413",
+        "role": "Senior Mine Planning Engineer",
+        "department": "Mine Planning & Extraction",
+        "mine_id": "MINE-001",
+        "mine_name": "Dongri Buzurg Manganese Mine",
+        "access_level": "admin",
+        "avatar_initials": "YD"
+    },
+    {
+        "id": "USR-002",
+        "name": "Swara Deshpande",
+        "email": "swara.deshpande242@vit.edu",
+        "employee_id": "MOIL-GEO-12415002",
+        "role": "Chief Geologist & Reserve Analyst",
+        "department": "Exploration & Geostatistics",
+        "mine_id": "MINE-003",
+        "mine_name": "Balaghat Manganese Mine",
+        "access_level": "geologist",
+        "avatar_initials": "SD"
+    },
+    {
+        "id": "USR-003",
+        "name": "Dhawal Rathod",
+        "email": "dhawal.rathod242@vit.edu",
+        "employee_id": "MOIL-OPS-12415015",
+        "role": "Fleet & Dispatch Operations Manager",
+        "department": "Heavy Earth Moving Machinery (HEMM)",
+        "mine_id": "MINE-002",
+        "mine_name": "Mansar Manganese Mine",
+        "access_level": "engineer",
+        "avatar_initials": "DR"
+    },
+    {
+        "id": "USR-004",
+        "name": "Riddhi Kaulage",
+        "email": "riddhi.kaulage241@vit.edu",
+        "employee_id": "MOIL-SAF-12415009",
+        "role": "Safety & DGMS Compliance Officer",
+        "department": "Mine Safety & Regulatory Audit",
+        "mine_id": "MINE-001",
+        "mine_name": "Dongri Buzurg Manganese Mine",
+        "access_level": "operator",
+        "avatar_initials": "RK"
+    }
+]
+
+@router.get("/auth/demo-users")
+def get_auth_demo_users():
+    return DEMO_USERS
+
+@router.post("/auth/login")
+def auth_login(payload: Dict[str, Any]):
+    identifier = payload.get("email_or_emp_id", "").strip().lower()
+    matched = None
+    for u in DEMO_USERS:
+        if (
+            u["email"].lower() == identifier or
+            u["employee_id"].lower() == identifier or
+            u["name"].lower() == identifier or
+            identifier in u["email"].lower() or
+            identifier in u["employee_id"].lower()
+        ):
+            matched = u
+            break
+            
+    if not matched:
+        matched = {
+            "id": f"USR-{abs(hash(identifier)) % 1000:03d}",
+            "name": identifier.split('@')[0].replace('.', ' ').title() if '@' in identifier else (identifier.upper() or "Senior Mine Engineer"),
+            "email": identifier if '@' in identifier else f"{identifier.lower() or 'engineer'}@moil.nic.in",
+            "employee_id": f"MOIL-ENG-{abs(hash(identifier)) % 10000:04d}",
+            "role": "Senior Mine Operations Engineer",
+            "department": "Mining Analytics Division",
+            "mine_id": "MINE-001",
+            "mine_name": "Dongri Buzurg Manganese Mine",
+            "access_level": "engineer",
+            "avatar_initials": (identifier[:2]).upper() if len(identifier) >= 2 else "ME"
+        }
+        
+    return {
+        "success": True,
+        "token": f"moil_session_token_{datetime.now().strftime('%Y%m%d%H%M%S')}",
+        "user": matched
+    }
+
+@router.post("/auth/signup")
+def auth_signup(payload: Dict[str, Any]):
+    name = payload.get("name", "New Engineer").strip()
+    email = payload.get("email", "").strip()
+    emp_id = payload.get("employee_id", f"MOIL-ENG-{abs(hash(email))%10000:04d}").strip()
+    role = payload.get("role", "Senior Mine Planning Engineer")
+    department = payload.get("department", "Mine Operations")
+    mine_id = payload.get("mine_id", "MINE-001")
+    mine_name = "Dongri Buzurg Manganese Mine" if mine_id == "MINE-001" else ("Mansar Manganese Mine" if mine_id == "MINE-002" else "Balaghat Manganese Mine")
+    
+    parts = name.split()
+    initials = "".join([p[0] for p in parts[:2]]).upper() if parts else "ME"
+    
+    user = {
+        "id": f"USR-{abs(hash(email or name)) % 1000:03d}",
+        "name": name,
+        "email": email,
+        "employee_id": emp_id,
+        "role": role,
+        "department": department,
+        "mine_id": mine_id,
+        "mine_name": mine_name,
+        "access_level": "engineer",
+        "avatar_initials": initials
+    }
+    return {
+        "success": True,
+        "token": f"moil_session_token_{datetime.now().strftime('%Y%m%d%H%M%S')}",
+        "user": user
+    }
+
 

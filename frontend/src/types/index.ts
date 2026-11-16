@@ -512,3 +512,32 @@ export interface BlastingScheduleResult {
   weekly_lookahead: BlastingWindowCandidate[];
 }
 
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  employee_id: string;
+  role: string;
+  department: string;
+  mine_id: string;
+  mine_name: string;
+  access_level: 'admin' | 'engineer' | 'geologist' | 'operator';
+  avatar_initials?: string;
+}
+
+export interface LoginCredentials {
+  email_or_emp_id: string;
+  password?: string;
+  remember_me?: boolean;
+}
+
+export interface SignUpCredentials {
+  name: string;
+  email: string;
+  employee_id: string;
+  password?: string;
+  role: string;
+  department: string;
+  mine_id: string;
+}
+
