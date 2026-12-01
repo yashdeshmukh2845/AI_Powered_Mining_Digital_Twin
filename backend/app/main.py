@@ -6,6 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from backend.app.api.routes import router
+from backend.app.regional.router import router as regional_router
+from backend.app.regional.india_router import router as india_router
 from backend.app.database.db import engine, Base, ensure_schema_migrations
 
 Base.metadata.create_all(bind=engine)
@@ -28,6 +30,8 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.include_router(regional_router)
+app.include_router(india_router)
 
 @app.get("/")
 def root():

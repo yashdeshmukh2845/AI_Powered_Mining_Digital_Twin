@@ -83,10 +83,10 @@ export const ReserveIntelligence: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm">
         <div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400">
+            <div className="p-2.5 rounded-xl bg-purple-950 border border-purple-700/60 text-purple-400">
               <Box className="w-6 h-6" />
             </div>
             <div>
@@ -111,7 +111,7 @@ export const ReserveIntelligence: React.FC = () => {
       </div>
 
       {/* Non-Negotiable The Subsurface Trap Banner */}
-      <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 text-xs text-slate-300">
+      <div className="p-4 rounded-2xl bg-slate-900 border border-amber-500/50 border-l-4 flex items-start gap-3 text-xs text-slate-200 shadow-sm">
         <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
         <div>
           <span className="font-bold text-amber-400">The Subsurface Truth:</span> Remote sensing (optical, thermal, SAR, weather) provides surface environmental context only.
@@ -121,7 +121,7 @@ export const ReserveIntelligence: React.FC = () => {
 
       {/* Top Reserve KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-lg">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
           <span className="text-xs uppercase tracking-wider font-semibold text-slate-400 block mb-1">
             Total 3D Model Tonnes
           </span>
@@ -134,7 +134,7 @@ export const ReserveIntelligence: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-lg">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
           <span className="text-xs uppercase tracking-wider font-semibold text-slate-400 block mb-1">
             Contained Manganese Metal
           </span>
@@ -147,7 +147,7 @@ export const ReserveIntelligence: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-lg">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
           <span className="text-xs uppercase tracking-wider font-semibold text-slate-400 block mb-1">
             Measured Resource (UNFC 111)
           </span>
@@ -162,7 +162,7 @@ export const ReserveIntelligence: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-lg">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
           <span className="text-xs uppercase tracking-wider font-semibold text-slate-400 block mb-1">
             Indicated Resource (UNFC 122)
           </span>
@@ -181,7 +181,7 @@ export const ReserveIntelligence: React.FC = () => {
       {/* 3D Block Model Bench Plan & Cross Section Viewer */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Interactive Bench Grid */}
-        <div className="lg:col-span-2 rounded-2xl bg-slate-900/40 border border-slate-800 p-6 space-y-4">
+        <div className="lg:col-span-2 rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4 shadow-sm">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-4">
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
@@ -294,7 +294,7 @@ export const ReserveIntelligence: React.FC = () => {
 
         {/* Right Col: Selected Block Inspector */}
         {selectedBlock ? (
-          <div className="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 space-y-4">
+          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4 shadow-sm">
             <div className="border-b border-slate-800 pb-3">
               <span className="text-xs uppercase font-mono tracking-wider text-purple-400 font-bold">
                 Block Assay Inspector
@@ -307,22 +307,22 @@ export const ReserveIntelligence: React.FC = () => {
 
             {/* Block Grades */}
             <div className="grid grid-cols-3 gap-2">
-              <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-500 block">Mn Grade</span>
+              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-center">
+                <span className="text-[10px] uppercase font-bold text-slate-400 block">Mn Grade</span>
                 <span className="text-lg font-black text-purple-400 font-mono">{selectedBlock.est_mn_grade_pct}%</span>
               </div>
-              <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-500 block">Fe Grade</span>
+              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-center">
+                <span className="text-[10px] uppercase font-bold text-slate-400 block">Fe Grade</span>
                 <span className="text-lg font-black text-amber-400 font-mono">{selectedBlock.est_fe_grade_pct}%</span>
               </div>
-              <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-500 block">SiO2 Grade</span>
-                <span className="text-lg font-black text-slate-300 font-mono">{selectedBlock.est_sio2_grade_pct}%</span>
+              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-center">
+                <span className="text-[10px] uppercase font-bold text-slate-400 block">SiO2 Grade</span>
+                <span className="text-lg font-black text-slate-200 font-mono">{selectedBlock.est_sio2_grade_pct}%</span>
               </div>
             </div>
 
             {/* Geological Metrics */}
-            <div className="space-y-2.5 text-xs bg-slate-950/40 p-4 rounded-xl border border-slate-800/80">
+            <div className="space-y-2.5 text-xs bg-slate-950 p-4 rounded-xl border border-slate-800">
               <div className="flex justify-between">
                 <span className="text-slate-400">Ore Tonnage:</span>
                 <span className="text-white font-mono font-bold">{selectedBlock.tonnage_tonnes.toLocaleString()} t</span>
@@ -347,7 +347,7 @@ export const ReserveIntelligence: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs text-purple-200">
+            <div className="p-3.5 rounded-xl bg-purple-950/80 border border-purple-700/50 text-xs text-purple-200">
               <span className="font-bold block mb-1">Geostatistical Certainty:</span>
               Ordinary Kriging estimation error &sigma;²_k is proportional to distance from drillhole collars.
             </div>
@@ -358,7 +358,7 @@ export const ReserveIntelligence: React.FC = () => {
       {/* Variogram & Grade-Tonnage Curves */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Chart 1: Semi-Variogram */}
-        <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 shadow-sm">
           <div className="flex justify-between items-center">
             <div>
               <h3 className="text-base font-bold text-white">Spatial Continuity (Semi-Variogram &gamma;(h))</h3>
@@ -402,7 +402,7 @@ export const ReserveIntelligence: React.FC = () => {
         </div>
 
         {/* Chart 2: Grade-Tonnage Curve */}
-        <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 shadow-sm">
           <div className="flex justify-between items-center">
             <div>
               <h3 className="text-base font-bold text-white">Grade-Tonnage Sensitivity Curve</h3>
@@ -435,8 +435,8 @@ export const ReserveIntelligence: React.FC = () => {
       </div>
 
       {/* JORC / UNFC Resource Classification Table */}
-      <div className="rounded-2xl bg-slate-900/40 border border-slate-800 overflow-hidden">
-        <div className="p-4 border-b border-slate-800 bg-slate-900/60 flex items-center justify-between">
+      <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-sm">
+        <div className="p-4 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Table className="w-4 h-4 text-purple-400" />
             <h3 className="text-sm font-semibold text-white">JORC (2012) &amp; UNFC Resource Statement</h3>
@@ -446,7 +446,7 @@ export const ReserveIntelligence: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-950/60 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+            <thead className="bg-slate-950 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
               <tr>
                 <th className="py-3 px-4">Category</th>
                 <th className="py-3 px-4">UNFC Code</th>

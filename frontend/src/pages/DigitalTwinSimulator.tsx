@@ -80,10 +80,10 @@ export const DigitalTwinSimulator: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm">
         <div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-amber-950 border border-amber-700/60 text-amber-400">
               <Cpu className="w-6 h-6" />
             </div>
             <div>
@@ -100,7 +100,7 @@ export const DigitalTwinSimulator: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Simulator Input Sliders Panel */}
-        <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 shadow-sm">
           <h2 className="font-bold text-sm text-white border-b border-slate-800 pb-3 flex items-center gap-2">
             <Sliders className="w-4 h-4 text-amber-400" />
             Operational Scenario Sliders
@@ -182,34 +182,34 @@ export const DigitalTwinSimulator: React.FC = () => {
         {/* Results & Comparison Section */}
         <div className="lg:col-span-2 space-y-6">
           {simulationResult && (
-            <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 space-y-5">
+            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5 shadow-sm">
               <div className="flex justify-between items-center border-b border-slate-800 pb-3">
                 <h2 className="font-bold text-base text-white">Scenario Simulation Outcome</h2>
                 <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
                   simulationResult.revised_risk_category === 'High'
-                    ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
-                    : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                    ? 'bg-rose-950 text-rose-300 border border-rose-700/70'
+                    : 'bg-emerald-950 text-emerald-300 border border-emerald-700/70'
                 }`}>
                   Shortfall Risk: {simulationResult.revised_risk_category}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3.5 bg-slate-950/60 rounded-xl border border-slate-800 text-center">
+                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800 text-center">
                   <span className="text-[10px] text-slate-400 uppercase font-semibold block">Baseline Output</span>
-                  <p className="text-xl font-bold text-slate-300 font-mono mt-0.5">{simulationResult.baseline_forecast_tonnes} t</p>
+                  <p className="text-xl font-bold text-slate-200 font-mono mt-0.5">{simulationResult.baseline_forecast_tonnes} t</p>
                 </div>
-                <div className="p-3.5 bg-amber-500/10 rounded-xl border border-amber-500/30 text-center">
+                <div className="p-3.5 bg-amber-950/90 rounded-xl border border-amber-600/50 text-center">
                   <span className="text-[10px] text-amber-400 uppercase font-semibold block">Scenario Output</span>
                   <p className="text-xl font-bold text-amber-300 font-mono mt-0.5">{simulationResult.scenario_forecast_tonnes} t</p>
                 </div>
-                <div className="p-3.5 bg-slate-950/60 rounded-xl border border-slate-800 text-center">
+                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800 text-center">
                   <span className="text-[10px] text-slate-400 uppercase font-semibold block">Tonnage Difference</span>
                   <p className={`text-xl font-bold font-mono mt-0.5 ${simulationResult.difference_tonnes >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                     {simulationResult.difference_tonnes > 0 ? '+' : ''}{simulationResult.difference_tonnes} t
                   </p>
                 </div>
-                <div className="p-3.5 bg-slate-950/60 rounded-xl border border-slate-800 text-center">
+                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800 text-center">
                   <span className="text-[10px] text-slate-400 uppercase font-semibold block">Forecast Shortfall</span>
                   <p className="text-xl font-bold text-rose-400 font-mono mt-0.5">{simulationResult.revised_shortfall_tonnes} t</p>
                 </div>
@@ -234,7 +234,7 @@ export const DigitalTwinSimulator: React.FC = () => {
               {/* Cyclic Queueing & Crusher Circuit */}
               {simulationResult.queueing_physics && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
-                  <div className="p-4 rounded-xl bg-slate-950/40 border border-slate-800 space-y-2">
+                  <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                     <span className="text-xs font-bold text-amber-400 uppercase tracking-wider block">
                       Cyclic Haul Queueing Physics
                     </span>
@@ -247,7 +247,7 @@ export const DigitalTwinSimulator: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-950/40 border border-slate-800 space-y-2">
+                  <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                     <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider block">
                       Primary Crusher Circuit
                     </span>
@@ -265,12 +265,12 @@ export const DigitalTwinSimulator: React.FC = () => {
               {simulationResult.stockpiles && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                   {Object.entries(simulationResult.stockpiles).map(([k, s]: [string, any]) => (
-                    <div key={k} className="p-3.5 rounded-xl bg-slate-950/50 border border-slate-800/80 space-y-1">
+                    <div key={k} className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
                       <span className="text-[10px] uppercase font-bold text-slate-400 block">{s.grade_spec}</span>
                       <div className="text-base font-black text-white font-mono">
                         {Math.round(s.current_level_tonnes).toLocaleString()} t
                       </div>
-                      <div className="text-[10px] text-slate-500">
+                      <div className="text-[10px] text-slate-400">
                         {s.utilization_pct}% capacity ({s.capacity_tonnes.toLocaleString()} t max)
                       </div>
                     </div>
@@ -280,7 +280,7 @@ export const DigitalTwinSimulator: React.FC = () => {
 
               {/* Rail Dispatch Status */}
               {simulationResult.rail_dispatch && (
-                <div className="p-4 rounded-xl bg-gradient-to-r from-blue-950/30 to-slate-950 border border-blue-900/40 flex items-center justify-between text-xs">
+                <div className="p-4 rounded-xl bg-slate-950 border border-blue-800/60 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-3">
                     <Train className="w-5 h-5 text-blue-400 shrink-0" />
                     <div>
@@ -317,11 +317,11 @@ export const DigitalTwinSimulator: React.FC = () => {
 
           {/* Saved Scenarios Table */}
           {savedScenarios.length > 0 && (
-            <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 space-y-3">
+            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
               <h3 className="font-bold text-sm text-white">Saved Scenario History</h3>
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {savedScenarios.map((sc) => (
-                  <div key={sc.id} className="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 flex justify-between items-center text-xs">
+                  <div key={sc.id} className="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
                     <div>
                       <p className="font-bold text-white">{sc.name}</p>
                       <p className="text-[10px] text-slate-400">{sc.created_at} | Output: {sc.results.scenario_forecast_tonnes} tonnes</p>

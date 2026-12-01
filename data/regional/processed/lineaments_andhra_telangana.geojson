@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "lineaments_andhra_telangana",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "lineament_id": "andhra_telangana_Shear_Main", "lineament_type": "major_shear" }, "geometry": { "type": "LineString", "coordinates": [ [ 80.096, 17.832 ], [ 81.35, 18.248 ], [ 82.604, 18.768 ] ] } },
+{ "type": "Feature", "properties": { "lineament_id": "andhra_telangana_Fault_West", "lineament_type": "fault_shear" }, "geometry": { "type": "LineString", "coordinates": [ [ 79.355, 17.52 ], [ 80.096, 18.222 ] ] } },
+{ "type": "Feature", "properties": { "lineament_id": "andhra_telangana_Barren_Rift", "lineament_type": "barren_fault" }, "geometry": { "type": "LineString", "coordinates": [ [ 81.635, 17.312 ], [ 83.06, 18.17 ] ] } }
+]
+}

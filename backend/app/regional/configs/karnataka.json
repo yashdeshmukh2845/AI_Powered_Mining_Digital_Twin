@@ -1,0 +1,66 @@
+{
+  "region_id": "karnataka",
+  "name": "Karnataka Manganese Belt (Sandur-Shimoga-Chitradurga)",
+  "description": "Covers the Dharwar Craton greenstone schist belts hosting Sandur and Shimoga manganese deposits.",
+  "bounding_box": {
+    "min_lon": 74.5,
+    "max_lon": 77.8,
+    "min_lat": 13.0,
+    "max_lat": 16.0
+  },
+  "geographic_crs": "EPSG:4326",
+  "projected_crs": "+proj=aea +lat_1=13.5 +lat_2=15.5 +lat_0=14.5 +lon_0=76.15 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+  "projection_name": "Albers Equal Area Conic (centered at 76.15E, 14.5N)",
+  "grid_resolution_km": 1.0,
+  "adjacent_unit_buffer_km": 2.0,
+  "mine_link_radius_km": 15.0,
+  "cover_ndvi_threshold": 0.45,
+  "deduplicate_deposits_km": 1.0,
+  "pseudo_absence": {
+    "exclusion_radius_km": 25.0,
+    "n_draws": 5,
+    "negatives_per_positive": 5,
+    "random_seed": 102
+  },
+  "spatial_cv": {
+    "buffer_km": 50.0,
+    "block_size_km": 50.0,
+    "n_block_folds": 5,
+    "loro_note": "Splits North Karnataka (Sandur/Bagalkot) and South Karnataka (Shimoga/Chitradurga) greenstone belts with 50 km buffer.",
+    "loro_groups": [
+      {
+        "group_name": "north_karnataka_sandur",
+        "label": "North Karnataka (Sandur-Bellary Belt)",
+        "belt_relationship": "cross_belt_transfer",
+        "lat_min": 14.4
+      },
+      {
+        "group_name": "south_karnataka_shimoga",
+        "label": "South Karnataka (Shimoga-Chitradurga Belt)",
+        "belt_relationship": "within_belt",
+        "lat_max": 14.4
+      }
+    ]
+  },
+  "favourable_units": [
+    "Sandur Schist Belt (Dharwar)",
+    "Shimoga Schist Belt (Dharwar)",
+    "Chitradurga Group"
+  ],
+  "dataset_links": {
+    "deposits": "https://bhukosh.gsi.gov.in/ | https://mrdata.usgs.gov/mrds/",
+    "magnetics": "https://www.ncei.noaa.gov/products/earth-magnetic-model-anomaly-grid-2",
+    "gravity": "https://bgi.obs-mip.fr/data-products/grids-and-models/wgm2012-global-model/",
+    "sentinel": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (Nov-Mar dry-season 1km composite)",
+    "dem": "https://earthexplorer.usgs.gov/ (SRTM / Copernicus DEM)"
+  },
+  "data_paths": {
+    "deposits": "data/regional/raw/karnataka/deposits.csv",
+    "lithology": "data/regional/raw/karnataka/lithology.geojson",
+    "lineaments": "data/regional/raw/karnataka/lineaments.geojson",
+    "magnetics": "data/regional/raw/karnataka/emag2_tmi.tif",
+    "gravity": "data/regional/raw/karnataka/wgm2012_bouguer.tif",
+    "sentinel": "data/regional/raw/karnataka/sentinel2_gee_dry_1km.tif",
+    "dem": "data/regional/raw/karnataka/dem_srtm.tif"
+  }
+}

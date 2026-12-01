@@ -78,6 +78,13 @@ export const Overview: React.FC<OverviewProps> = ({
         </div>
         <div className="flex items-center gap-3">
           <button
+            onClick={() => onNavigate('regional')}
+            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 font-bold text-xs rounded-lg transition-all shadow-sm flex items-center gap-2"
+          >
+            <Globe className="w-4 h-4" />
+            Regional Exploration Priority
+          </button>
+          <button
             onClick={() => onNavigate('simulator')}
             className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold text-xs rounded-lg hover:from-amber-400 hover:to-orange-500 transition-all shadow-md flex items-center gap-2"
           >

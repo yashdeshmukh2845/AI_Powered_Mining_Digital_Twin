@@ -6,6 +6,19 @@ import type {
   VariogramResponse, DispatchOptimizationResult, BlastingScheduleResult,
   AuthUser, LoginCredentials, SignUpCredentials
 } from '../types';
+import type {
+  RegionalInfo,
+  CellExplainResponse,
+  RegionalValidationResponse,
+  MoilMinePoint,
+} from '../types/regional';
+import type {
+  IndiaMineItem,
+  MineCandidatesResponse,
+  MiningLogResponse,
+  NationalGridPoint,
+  NationalRegionMeta,
+} from '../types/india';
 
 const API_BASE = '/api';
 
@@ -164,5 +177,100 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credentials)
     }),
-  getDemoUsers: () => fetchJson<AuthUser[]>('/auth/demo-users')
+  getDemoUsers: () => fetchJson<AuthUser[]>('/auth/demo-users'),
+
+  // Regional Exploration Priority
+  getRegions: () => fetchJson<RegionalInfo[]>('/regional/regions'),
+  getRegionalHeatmapUrl: (regionId: string, minScore = 0) =>
+    `${API_BASE}/regional/regions/${regionId}/heatmap.png?min_score=${minScore.toFixed(2)}`,
+  getRegionalGrid: (regionId: string, resolutionKm = 10, minScore = 0, bbox?: string) => {
+    const params = new URLSearchParams({
+      resolution_km: String(resolutionKm),
+      min_score: String(minScore),
+    });
+    if (bbox) params.set('bbox', bbox);
+    return fetchJson<any>(`/regional/regions/${regionId}/grid?${params.toString()}`);
+  },
+  getRegionalDeposits: (regionId: string, includePseudoAbsences = true) =>
+    fetchJson<any>(`/regional/regions/${regionId}/deposits?include_pseudo_absences=${includePseudoAbsences}`),
+  getRegionalLineaments: (regionId: string) =>
+    fetchJson<any>(`/regional/regions/${regionId}/lineaments`),
+  lookupRegionalCell: (regionId: string, lat: number, lon: number) =>
+    fetchJson<CellExplainResponse>(`/regional/regions/${regionId}/lookup?lat=${lat}&lon=${lon}`),
+  explainRegionalCell: (regionId: string, cellId: string) =>
+    fetchJson<CellExplainResponse>(`/regional/regions/${regionId}/cells/${cellId}/explain`),
+  getRegionalValidation: (regionId: string) =>
+    fetchJson<RegionalValidationResponse>(`/regional/regions/${regionId}/validation`),
+  getRegionalMoilMines: () => fetchJson<MoilMinePoint[]>('/regional/moil-mines'),
+
+  // India-wide Exploration & Active Mine Planning
+  getIndiaMines: () => fetchJson<{ disclaimer: string; count: number; mines: IndiaMineItem[] }>('/india/mines'),
+  getIndiaNationalGrid: (minScore = 0) =>
+    fetchJson<{
+      disclaimer: string;
+      resolution_km: number;
+      count: number;
+      data_source: string;
+      regions: NationalRegionMeta[];
+      points: NationalGridPoint[];
+    }>(`/india/national-grid?min_score=${minScore}`),
+  lookupIndiaPoint: (lat: number, lon: number) =>
+    fetchJson<any>(`/india/lookup?lat=${lat}&lon=${lon}`),
+  getIndiaMineCandidates: (
+    mineId: string,
+    weights: { w_priority: number; w_grade: number; w_certainty: number; min_spacing_m: number }
+  ) =>
+    fetchJson<MineCandidatesResponse>(
+      `/india/mines/${mineId}/candidates?w_priority=${weights.w_priority}&w_grade=${weights.w_grade}&w_certainty=${weights.w_certainty}&min_spacing_m=${weights.min_spacing_m}`
+    ),
+  getIndiaMineLayers: (mineId: string) =>
+    fetchJson<{ mine_id: string; lease: any; lineaments: any }>(`/india/mines/${mineId}/layers`),
+  markPointMined: (mineId: string, payload: any) =>
+    fetchJson<MineCandidatesResponse>(`/india/mines/${mineId}/mark-mined`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  getIndiaMiningLog: (mineId: string) =>
+    fetchJson<MiningLogResponse>(`/india/mines/${mineId}/mining-log`),
+  getMiningLogExcelUrl: (mineId: string) => `${API_BASE}/india/mines/${mineId}/mining-log.xlsx`,
+  restoreMiningLog: (mineId: string, formData: FormData) =>
+    fetchJson<any>(`/india/mines/${mineId}/mining-log/restore`, { method: 'POST', body: formData }),
+  previewIndiaCsvImport: (formData: FormData) =>
+    fetchJson<any>('/india/import/preview', { method: 'POST', body: formData }),
+  commitIndiaCsvImport: (mineId: string | null, validRows: any[]) =>
+    fetchJson<any>('/india/import/commit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mine_id: mineId, valid_rows: validRows }),
+    }),
+  getIndiaImportTemplateUrl: () => `${API_BASE}/india/import/template.csv`,
+  getIndiaImportSampleUrl: () => `${API_BASE}/india/import/sample.csv`,
+
+  // Live Model Demo ("Prove the ML")
+  getDemoTrainStreamUrl: (regionId = 'maha_mp_odisha') =>
+    `${API_BASE}/india/demo/train-stream?region_id=${regionId}`,
+  runDemoPredictScan: (regionId = 'maha_mp_odisha', nCells = 25000) =>
+    fetchJson<any>('/india/demo/predict-scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ region_id: regionId, n_cells: nCells }),
+    }),
+  runDemoWhatIf: (payload: {
+    region_id: string;
+    dist_favourable_unit_km: number;
+    dist_nearest_lineament_km: number;
+    gravity_bouguer_mgal: number;
+    magnetic_anomaly_nT: number;
+    ndvi: number;
+  }) =>
+    fetchJson<any>('/india/demo/what-if', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  scoreDemoCsv: (formData: FormData) =>
+    fetchJson<any>('/india/demo/score-csv', { method: 'POST', body: formData }),
+  getDemoTransparency: (regionId = 'maha_mp_odisha') =>
+    fetchJson<any>(`/india/demo/transparency?region_id=${regionId}`),
 };

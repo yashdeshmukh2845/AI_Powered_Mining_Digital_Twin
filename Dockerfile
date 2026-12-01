@@ -10,6 +10,9 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     libgomp1 \
+    libgdal-dev \
+    gdal-bin \
+    libspatialindex-dev \
     curl \
     && rm -rf /var/lib/apt/lists/*
 

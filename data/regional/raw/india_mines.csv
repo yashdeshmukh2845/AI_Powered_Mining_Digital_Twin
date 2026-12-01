@@ -1,0 +1,9 @@
+mine_id,name,company,state,district,lat,lon,status,belt_region_id,lease_radius_km,source,verified
+MINE-001,Dongri Buzurg Manganese Mine,MOIL Limited,Maharashtra,Bhandara,21.5342,79.6915,Active,maha_mp_odisha,2.5,Project existing MOIL registry (needs field lease boundary verification),false
+MINE-002,Mansar Manganese Mine,MOIL Limited,Maharashtra,Nagpur,21.3912,79.2568,Active,maha_mp_odisha,2.0,Project existing MOIL registry (needs field lease boundary verification),false
+MINE-003,Balaghat Manganese Mine,MOIL Limited,Madhya Pradesh,Balaghat,21.8134,80.1843,Active,maha_mp_odisha,2.5,Project existing MOIL registry (needs field lease boundary verification),false
+IND-MN-004,Joda Manganese District Sector,OMC / Tata Steel Sector,Odisha,Kendujhar,22.0167,85.4333,Active,maha_mp_odisha,3.0,IBM Indian Minerals Yearbook — Joda district centroid (unverified),false
+IND-MN-005,Sandur Manganese Belt Sector,SMIORE Sector,Karnataka,Ballari,15.0833,76.5500,Active,karnataka,3.0,IBM Indian Minerals Yearbook — Sandur town/belt centroid (unverified),false
+IND-MN-006,Garividi-Chipurupalli Manganese Sector,Eastern Ghats / FACOR Sector,Andhra Pradesh,Vizianagaram,18.2833,83.5333,Past Producer,andhra_telangana,2.5,IBM Indian Minerals Yearbook — Garividi locality centroid (unverified),false
+IND-MN-007,Chaibasa-Barajamda Manganese Sector,Singhbhum Sector,Jharkhand,West Singhbhum,22.1500,85.4833,Active,jharkhand,2.5,GSI / IBM Singhbhum Iron-Mn belt locality centroid (unverified),false
+IND-MN-008,Banswara Manganese Sector,Aravalli Belt Sector,Rajasthan,Banswara,23.5411,74.4425,Exploration Target,rajasthan_gujarat,2.5,GSI / IBM Banswara Mn belt locality centroid (unverified),false

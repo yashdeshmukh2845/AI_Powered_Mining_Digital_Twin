@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopBar } from './components/layout/TopBar';
-import { DemoBanner } from './components/layout/DemoBanner';
 import { AuthPage } from './pages/AuthPage';
 import { Overview } from './pages/Overview';
 import { MineMapPage } from './pages/MineMapPage';
@@ -16,6 +15,9 @@ import { ReportsSettings } from './pages/ReportsSettings';
 import { SatelliteIntelligence } from './pages/SatelliteIntelligence';
 import { EquipmentHealth } from './pages/EquipmentHealth';
 import { SpaceDataValue } from './pages/SpaceDataValue';
+import { RegionalExplorationPriority } from './pages/regional/RegionalExplorationPriority';
+import { IndiaExplorationHub } from './pages/india/IndiaExplorationHub';
+import { LiveModelDemo } from './pages/india/LiveModelDemo';
 import type { DashboardSummary, Borehole, OreBlock, ForecastItem, Recommendation, AuthUser } from './types';
 import { api } from './services/api';
 
@@ -44,7 +46,6 @@ export function App() {
   });
 
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
-  const [isDemoMode, setIsDemoMode] = useState<boolean>(false);
   const [boreholes, setBoreholes] = useState<Borehole[]>([]);
   const [blocks, setBlocks] = useState<OreBlock[]>([]);
   const [geologyData, setGeologyData] = useState<any>(null);
@@ -85,9 +86,6 @@ export function App() {
     try {
       const sumRes = await api.getDashboardSummary(mineId);
       setSummary(sumRes);
-      if (sumRes.demo_mode !== undefined) {
-        setIsDemoMode(sumRes.demo_mode);
-      }
 
       // Load remaining data in parallel
       const [bhRes, blkRes, geoRes, pmapRes, fcRes, recRes, metRes] = await Promise.allSettled([
@@ -146,12 +144,6 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col font-sans">
-      <DemoBanner
-        isDemoMode={isDemoMode}
-        onToggleDemoMode={(val) => setIsDemoMode(val)}
-        provenanceSummary="Active integration: 5,000 shift records + 2,192 weather days (Open-Meteo) + 350 Orebit drillholes + Sentinel-2 surface change monitoring."
-      />
-
       <div className="flex flex-1">
         <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
@@ -183,11 +175,28 @@ export function App() {
               />
             )}
 
+            {activeTab === 'india' && (
+              <IndiaExplorationHub onNavigateLiveDemo={() => setActiveTab('live_demo')} />
+            )}
+
+            {activeTab === 'live_demo' && (
+              <LiveModelDemo />
+            )}
+
             {activeTab === 'map' && (
               <MineMapPage
                 boreholes={boreholes}
                 geologyData={geologyData}
                 prospectivityMap={prospectivityMap}
+              />
+            )}
+
+            {activeTab === 'regional' && (
+              <RegionalExplorationPriority
+                onOpenMineView={(mineId) => {
+                  setSelectedMineId(mineId);
+                  setActiveTab('map');
+                }}
               />
             )}
 

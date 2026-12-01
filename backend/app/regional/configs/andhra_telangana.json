@@ -1,0 +1,65 @@
+{
+  "region_id": "andhra_telangana",
+  "name": "Andhra & Telangana Manganese Belt (Eastern Ghats-Penganga)",
+  "description": "Covers the Vizianagaram-Srikakulam kodurite belt (AP) and Adilabad Penganga Group bedded belt (Telangana).",
+  "bounding_box": {
+    "min_lon": 78.5,
+    "max_lon": 84.2,
+    "min_lat": 17.0,
+    "max_lat": 19.6
+  },
+  "geographic_crs": "EPSG:4326",
+  "projected_crs": "+proj=aea +lat_1=17.4 +lat_2=19.2 +lat_0=18.3 +lon_0=81.35 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+  "projection_name": "Albers Equal Area Conic (centered at 81.35E, 18.3N)",
+  "grid_resolution_km": 1.0,
+  "adjacent_unit_buffer_km": 2.0,
+  "mine_link_radius_km": 15.0,
+  "cover_ndvi_threshold": 0.45,
+  "deduplicate_deposits_km": 1.0,
+  "pseudo_absence": {
+    "exclusion_radius_km": 25.0,
+    "n_draws": 5,
+    "negatives_per_positive": 5,
+    "random_seed": 203
+  },
+  "spatial_cv": {
+    "buffer_km": 50.0,
+    "block_size_km": 50.0,
+    "n_block_folds": 5,
+    "loro_note": "Adilabad Penganga bedded manganese vs Coastal Andhra Eastern Ghats kodurite transfer test.",
+    "loro_groups": [
+      {
+        "group_name": "telangana_penganga",
+        "label": "Telangana (Adilabad Penganga Belt)",
+        "belt_relationship": "within_belt",
+        "lon_max": 81.35
+      },
+      {
+        "group_name": "andhra_eastern_ghats",
+        "label": "Andhra Pradesh (Vizianagaram-Srikakulam Belt)",
+        "belt_relationship": "cross_belt_transfer",
+        "lon_min": 81.35
+      }
+    ]
+  },
+  "favourable_units": [
+    "Eastern Ghats Supergroup (Khondalite)",
+    "Penganga Group"
+  ],
+  "dataset_links": {
+    "deposits": "https://bhukosh.gsi.gov.in/ | https://mrdata.usgs.gov/mrds/",
+    "magnetics": "https://www.ncei.noaa.gov/products/earth-magnetic-model-anomaly-grid-2",
+    "gravity": "https://bgi.obs-mip.fr/data-products/grids-and-models/wgm2012-global-model/",
+    "sentinel": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (Nov-Mar dry-season 1km composite)",
+    "dem": "https://earthexplorer.usgs.gov/ (SRTM / Copernicus DEM)"
+  },
+  "data_paths": {
+    "deposits": "data/regional/raw/andhra_telangana/deposits.csv",
+    "lithology": "data/regional/raw/andhra_telangana/lithology.geojson",
+    "lineaments": "data/regional/raw/andhra_telangana/lineaments.geojson",
+    "magnetics": "data/regional/raw/andhra_telangana/emag2_tmi.tif",
+    "gravity": "data/regional/raw/andhra_telangana/wgm2012_bouguer.tif",
+    "sentinel": "data/regional/raw/andhra_telangana/sentinel2_gee_dry_1km.tif",
+    "dem": "data/regional/raw/andhra_telangana/dem_srtm.tif"
+  }
+}

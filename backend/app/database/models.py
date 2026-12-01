@@ -320,3 +320,42 @@ class AuditEvent(Base):
     entity_id = Column(String)
     payload_json = Column(Text, default="{}")
     timestamp = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class MiningLog(Base):
+    __tablename__ = "mining_log"
+    log_id = Column(String, primary_key=True, index=True)
+    mine_id = Column(String, index=True, nullable=False)
+    cell_id = Column(String, index=True, nullable=False)
+    lon = Column(Float, nullable=False)
+    lat = Column(Float, nullable=False)
+    status = Column(String, default="planned", nullable=False)  # planned | mined | skipped
+    predicted_score = Column(Float, nullable=False)
+    predicted_mn_pct = Column(Float, nullable=True)
+    p10 = Column(Float, nullable=True)
+    p90 = Column(Float, nullable=True)
+    actual_mn_pct = Column(Float, nullable=True)
+    tonnes_extracted = Column(Float, nullable=True)
+    mined_date = Column(String, nullable=True)
+    operator = Column(String, nullable=True)
+    notes = Column(Text, nullable=True)
+    data_source = Column(String, default="synthetic", nullable=False)
+    model_version = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class UploadedAssay(Base):
+    __tablename__ = "uploaded_assays"
+    id = Column(String, primary_key=True, index=True)
+    mine_id = Column(String, index=True, nullable=False)
+    name = Column(String, nullable=True)
+    sample_type = Column(String, default="assay")  # assay | occurrence | mine
+    lat = Column(Float, nullable=False)
+    lon = Column(Float, nullable=False)
+    mn_pct = Column(Float, nullable=True)
+    fe_pct = Column(Float, nullable=True)
+    sio2_pct = Column(Float, nullable=True)
+    depth = Column(Float, default=15.0)
+    data_source = Column(String, default="uploaded", nullable=False)
+    verified = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)

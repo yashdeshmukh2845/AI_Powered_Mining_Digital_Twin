@@ -1,7 +1,6 @@
 import {
-  LayoutDashboard, MapPin, Layers, TrendingUp, AlertTriangle,
-  Zap, Cpu, Database, BarChart3, FileText, Pickaxe, Globe,
-  Wrench, Satellite
+  LayoutDashboard, MapPin, Layers, TrendingUp,
+  Cpu, Pickaxe, Compass, Activity, Map
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -11,18 +10,13 @@ interface SidebarProps {
 
 export const navItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'india', label: 'India Mine Planning', icon: Map },
+  { id: 'regional', label: 'Regional Exploration Priority', icon: Compass },
+  { id: 'live_demo', label: 'Live Model Demo (ML)', icon: Activity },
   { id: 'map', label: 'Mine Map', icon: MapPin },
-  { id: 'satellite', label: 'Satellite & Environmental', icon: Globe },
-  { id: 'ablation', label: 'Space Data Value (Proof)', icon: Satellite },
   { id: 'reserves', label: '3D Block Model & Reserves', icon: Layers },
-  { id: 'forecast', label: 'Production Forecast (P10-P90)', icon: TrendingUp },
-  { id: 'equipment', label: 'Fleet Health & Maintenance', icon: Wrench },
-  { id: 'risk', label: 'Risk Center', icon: AlertTriangle },
-  { id: 'actions', label: 'AI Action Center (LP)', icon: Zap },
+  { id: 'forecast', label: 'Production Forecast', icon: TrendingUp },
   { id: 'simulator', label: 'Digital Twin Simulator', icon: Cpu },
-  { id: 'data', label: 'Data Management', icon: Database },
-  { id: 'models', label: 'Model Performance', icon: BarChart3 },
-  { id: 'reports', label: 'Reports & Settings', icon: FileText },
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
@@ -63,18 +57,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
           );
         })}
       </nav>
-
-      {/* Footer Info */}
-      <div className="p-4 border-t border-slate-800/80 bg-slate-950/60 text-xs text-slate-500 flex flex-col gap-1">
-        <div className="flex justify-between items-center text-slate-400">
-          <span>Version</span>
-          <span className="font-mono text-slate-300">v1.0.0</span>
-        </div>
-        <div className="flex justify-between items-center text-slate-400">
-          <span>ML Core</span>
-          <span className="text-emerald-400 font-medium">Scikit / XGB</span>
-        </div>
-      </div>
     </aside>
   );
 };

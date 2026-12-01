@@ -1,0 +1,65 @@
+{
+  "region_id": "rajasthan_gujarat",
+  "name": "Rajasthan & Gujarat Manganese Belt (Aravalli-Champaner)",
+  "description": "Covers the Banswara-Udaipur Aravalli Supergroup and Panchmahal-Vadodara Champaner Group belts.",
+  "bounding_box": {
+    "min_lon": 72.5,
+    "max_lon": 75.5,
+    "min_lat": 22.0,
+    "max_lat": 24.6
+  },
+  "geographic_crs": "EPSG:4326",
+  "projected_crs": "+proj=aea +lat_1=22.5 +lat_2=24.1 +lat_0=23.3 +lon_0=74.0 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+  "projection_name": "Albers Equal Area Conic (centered at 74.0E, 23.3N)",
+  "grid_resolution_km": 1.0,
+  "adjacent_unit_buffer_km": 2.0,
+  "mine_link_radius_km": 15.0,
+  "cover_ndvi_threshold": 0.45,
+  "deduplicate_deposits_km": 1.0,
+  "pseudo_absence": {
+    "exclusion_radius_km": 25.0,
+    "n_draws": 5,
+    "negatives_per_positive": 5,
+    "random_seed": 405
+  },
+  "spatial_cv": {
+    "buffer_km": 50.0,
+    "block_size_km": 50.0,
+    "n_block_folds": 5,
+    "loro_note": "Rajasthan Aravalli belt vs Gujarat Champaner-Panchmahal belt transfer test.",
+    "loro_groups": [
+      {
+        "group_name": "rajasthan_aravalli",
+        "label": "Rajasthan (Banswara Aravalli Belt)",
+        "belt_relationship": "within_belt",
+        "lat_min": 23.2
+      },
+      {
+        "group_name": "gujarat_champaner",
+        "label": "Gujarat (Panchmahal-Vadodara Belt)",
+        "belt_relationship": "cross_belt_transfer",
+        "lat_max": 23.2
+      }
+    ]
+  },
+  "favourable_units": [
+    "Aravalli Supergroup",
+    "Champaner Group"
+  ],
+  "dataset_links": {
+    "deposits": "https://bhukosh.gsi.gov.in/ | https://mrdata.usgs.gov/mrds/",
+    "magnetics": "https://www.ncei.noaa.gov/products/earth-magnetic-model-anomaly-grid-2",
+    "gravity": "https://bgi.obs-mip.fr/data-products/grids-and-models/wgm2012-global-model/",
+    "sentinel": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (Nov-Mar dry-season 1km composite)",
+    "dem": "https://earthexplorer.usgs.gov/ (SRTM / Copernicus DEM)"
+  },
+  "data_paths": {
+    "deposits": "data/regional/raw/rajasthan_gujarat/deposits.csv",
+    "lithology": "data/regional/raw/rajasthan_gujarat/lithology.geojson",
+    "lineaments": "data/regional/raw/rajasthan_gujarat/lineaments.geojson",
+    "magnetics": "data/regional/raw/rajasthan_gujarat/emag2_tmi.tif",
+    "gravity": "data/regional/raw/rajasthan_gujarat/wgm2012_bouguer.tif",
+    "sentinel": "data/regional/raw/rajasthan_gujarat/sentinel2_gee_dry_1km.tif",
+    "dem": "data/regional/raw/rajasthan_gujarat/dem_srtm.tif"
+  }
+}

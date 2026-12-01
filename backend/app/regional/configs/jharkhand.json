@@ -1,0 +1,65 @@
+{
+  "region_id": "jharkhand",
+  "name": "Jharkhand Manganese Belt (West Singhbhum-Chaibasa)",
+  "description": "Covers the Iron Ore Group and Chaibasa Group shales/lateritic manganese zones in West Singhbhum.",
+  "bounding_box": {
+    "min_lon": 84.2,
+    "max_lon": 86.8,
+    "min_lat": 21.8,
+    "max_lat": 23.4
+  },
+  "geographic_crs": "EPSG:4326",
+  "projected_crs": "+proj=aea +lat_1=22.0 +lat_2=23.2 +lat_0=22.6 +lon_0=85.5 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+  "projection_name": "Albers Equal Area Conic (centered at 85.5E, 22.6N)",
+  "grid_resolution_km": 1.0,
+  "adjacent_unit_buffer_km": 2.0,
+  "mine_link_radius_km": 15.0,
+  "cover_ndvi_threshold": 0.45,
+  "deduplicate_deposits_km": 1.0,
+  "pseudo_absence": {
+    "exclusion_radius_km": 25.0,
+    "n_draws": 5,
+    "negatives_per_positive": 5,
+    "random_seed": 304
+  },
+  "spatial_cv": {
+    "buffer_km": 50.0,
+    "block_size_km": 40.0,
+    "n_block_folds": 5,
+    "loro_note": "West vs East Singhbhum spatial holdout with 50 km exclusion buffer.",
+    "loro_groups": [
+      {
+        "group_name": "west_singhbhum",
+        "label": "West Singhbhum (Chaibasa-Noamundi)",
+        "belt_relationship": "within_belt",
+        "lon_max": 85.5
+      },
+      {
+        "group_name": "east_singhbhum",
+        "label": "East Singhbhum / Dhanjori Sector",
+        "belt_relationship": "cross_belt_transfer",
+        "lon_min": 85.5
+      }
+    ]
+  },
+  "favourable_units": [
+    "Iron Ore Group",
+    "Chaibasa Formation (Singhbhum Group)"
+  ],
+  "dataset_links": {
+    "deposits": "https://bhukosh.gsi.gov.in/ | https://mrdata.usgs.gov/mrds/",
+    "magnetics": "https://www.ncei.noaa.gov/products/earth-magnetic-model-anomaly-grid-2",
+    "gravity": "https://bgi.obs-mip.fr/data-products/grids-and-models/wgm2012-global-model/",
+    "sentinel": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (Nov-Mar dry-season 1km composite)",
+    "dem": "https://earthexplorer.usgs.gov/ (SRTM / Copernicus DEM)"
+  },
+  "data_paths": {
+    "deposits": "data/regional/raw/jharkhand/deposits.csv",
+    "lithology": "data/regional/raw/jharkhand/lithology.geojson",
+    "lineaments": "data/regional/raw/jharkhand/lineaments.geojson",
+    "magnetics": "data/regional/raw/jharkhand/emag2_tmi.tif",
+    "gravity": "data/regional/raw/jharkhand/wgm2012_bouguer.tif",
+    "sentinel": "data/regional/raw/jharkhand/sentinel2_gee_dry_1km.tif",
+    "dem": "data/regional/raw/jharkhand/dem_srtm.tif"
+  }
+}

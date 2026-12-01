@@ -1,0 +1,19 @@
+{
+  "mine_id": "MINE-003",
+  "grade_available": true,
+  "grade_status": "estimated_demo_values",
+  "method": "ordinary_kriging",
+  "n_assays": 22,
+  "data_source": "synthetic",
+  "synthetic_notice": "Metrics on synthetic data are not scientific evidence.",
+  "loocv": {
+    "evaluated": true,
+    "n_assays": 22,
+    "method": "ordinary_kriging",
+    "loocv_mae_mn_pct": 5.197,
+    "loocv_rmse_mn_pct": 6.237,
+    "p10_p90_coverage_pct": 90.9,
+    "mean_interval_width_pct": 26.18,
+    "evaluated_at": "2026-12-01T11:34:55Z"
+  }
+}

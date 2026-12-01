@@ -40,6 +40,7 @@ from backend.app.services.optimization_service import OptimizationService
 from backend.app.services.simulator_service import SimulatorService
 from backend.app.services.ingestion_service import IngestionService
 from backend.app.services.report_service import ReportService
+from backend.app.services.weather_service import WeatherService
 
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))

@@ -1,0 +1,19 @@
+{
+  "mine_id": "IND-MN-004",
+  "grade_available": true,
+  "grade_status": "estimated_demo_values",
+  "method": "ordinary_kriging",
+  "n_assays": 22,
+  "data_source": "synthetic",
+  "synthetic_notice": "Metrics on synthetic data are not scientific evidence.",
+  "loocv": {
+    "evaluated": true,
+    "n_assays": 22,
+    "method": "ordinary_kriging",
+    "loocv_mae_mn_pct": 4.144,
+    "loocv_rmse_mn_pct": 4.964,
+    "p10_p90_coverage_pct": 95.5,
+    "mean_interval_width_pct": 22.45,
+    "evaluated_at": "2026-12-01T11:32:56Z"
+  }
+}

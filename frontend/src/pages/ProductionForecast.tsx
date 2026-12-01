@@ -51,10 +51,10 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Horizon Selector */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-xl">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-sm">
         <div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-amber-950 border border-amber-700/60 text-amber-400">
               <TrendingUp className="w-6 h-6" />
             </div>
             <div>
@@ -67,7 +67,7 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
         </div>
 
         {/* Horizon Selector */}
-        <div className="flex items-center gap-2 bg-slate-950/60 p-1.5 rounded-xl border border-slate-800 text-xs">
+        <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs">
           <span className="text-slate-400 font-semibold px-2">Forecast Horizon:</span>
           {[7, 14, 30].map((d) => (
             <button
@@ -87,7 +87,7 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
 
       {/* Model Performance & Uncertainty Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-lg">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
           <div className="flex items-center justify-between text-slate-400 mb-2">
             <span className="text-xs uppercase tracking-wider font-semibold">P50 Mean Absolute Error</span>
             <BarChart3 className="w-4 h-4 text-cyan-400" />
@@ -102,7 +102,7 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-lg">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
           <div className="flex items-center justify-between text-slate-400 mb-2">
             <span className="text-xs uppercase tracking-wider font-semibold">Uncertainty Band Coverage</span>
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
@@ -115,7 +115,7 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-lg">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
           <div className="flex items-center justify-between text-slate-400 mb-2">
             <span className="text-xs uppercase tracking-wider font-semibold">WAPE Accuracy Metric</span>
             <CheckCircle2 className="w-4 h-4 text-amber-400" />
@@ -128,7 +128,7 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-lg">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
           <div className="flex items-center justify-between text-slate-400 mb-2">
             <span className="text-xs uppercase tracking-wider font-semibold">Operational Target</span>
             <Info className="w-4 h-4 text-indigo-400" />
@@ -144,7 +144,7 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
       </div>
 
       {/* Main Forecast Chart with Uncertainty Shading */}
-      <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 space-y-4">
+      <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 shadow-sm">
         <div className="flex justify-between items-center">
           <div>
             <h2 className="text-base font-bold text-white">
@@ -216,7 +216,7 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
 
       {/* Daily Forecast Cards with Probability of Missing Target */}
       <div className="space-y-3">
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+        <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
           Daily Operational Lookahead &amp; Shortfall Probability:
         </h3>
 
@@ -230,7 +230,7 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
             return (
               <div
                 key={idx}
-                className="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 space-y-3 hover:border-slate-700 transition"
+                className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 hover:border-slate-700 transition shadow-sm"
               >
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-1.5 text-xs text-slate-300 font-semibold">
@@ -240,10 +240,10 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
                   <span
                     className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                       isHigh
-                        ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                        ? 'bg-rose-950 text-rose-300 border border-rose-700/70'
                         : isMed
-                        ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                        : 'bg-emerald-500/20 text-emerald-400'
+                        ? 'bg-amber-950 text-amber-300 border border-amber-700/70'
+                        : 'bg-emerald-950 text-emerald-300 border border-emerald-700/70'
                     }`}
                   >
                     P(Shortfall): {prob}%
@@ -260,9 +260,9 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
                 </div>
 
                 {/* Primary Driver */}
-                <div className="text-xs text-slate-300 bg-slate-950/60 p-2 rounded-lg border border-slate-800">
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Primary Driver:</span>
-                  <span className="font-medium text-amber-300/90 text-[11px]">{item.primary_driver || 'Normal Shift Extraction'}</span>
+                <div className="text-xs text-slate-300 bg-slate-950 p-2 rounded-lg border border-slate-800">
+                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Primary Driver:</span>
+                  <span className="font-medium text-amber-300 text-[11px]">{item.primary_driver || 'Normal Shift Extraction'}</span>
                 </div>
 
                 {/* Weather & Machine Breakdown Footers */}
@@ -283,7 +283,7 @@ export const ProductionForecast: React.FC<ForecastProps> = ({
       </div>
 
       {/* Strict Anti-Leakage Audit Footer */}
-      <div className="p-4 rounded-2xl bg-slate-900/30 border border-slate-800/60 text-xs text-slate-400 flex items-start gap-3">
+      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs text-slate-300 flex items-start gap-3 shadow-sm">
         <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
         <div>
           <span className="font-semibold text-slate-300">Strict Data Leakage Prevention Guarantee:</span>

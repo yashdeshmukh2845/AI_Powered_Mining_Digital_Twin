@@ -1,0 +1,19 @@
+{
+  "mine_id": "MINE-001",
+  "grade_available": true,
+  "grade_status": "estimated",
+  "method": "ordinary_kriging",
+  "n_assays": 66,
+  "data_source": "uploaded",
+  "synthetic_notice": null,
+  "loocv": {
+    "evaluated": true,
+    "n_assays": 66,
+    "method": "ordinary_kriging",
+    "loocv_mae_mn_pct": 8.454,
+    "loocv_rmse_mn_pct": 12.403,
+    "p10_p90_coverage_pct": 77.3,
+    "mean_interval_width_pct": 23.64,
+    "evaluated_at": "2026-12-01T14:07:46Z"
+  }
+}

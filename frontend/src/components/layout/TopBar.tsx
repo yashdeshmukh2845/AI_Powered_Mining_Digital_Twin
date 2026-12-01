@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  RefreshCw, Database, CheckCircle2, User, Clock, HardHat,
-  Bell, AlertTriangle, ShieldAlert, X, ChevronDown, Globe2,
-  LogOut, Shield, Building
+  RefreshCw, Clock, HardHat,
+  Bell, AlertTriangle, ShieldAlert, X, ChevronDown,
+  LogOut
 } from 'lucide-react';
 import type { Mine, AuthUser } from '../../types';
 import { api } from '../../services/api';
@@ -29,7 +29,6 @@ export const TopBar: React.FC<TopBarProps> = ({
   const [alerts, setAlerts] = useState<any[]>([]);
   const [showAlerts, setShowAlerts] = useState<boolean>(false);
   const [showProfileMenu, setShowProfileMenu] = useState<boolean>(false);
-  const [language, setLanguage] = useState<string>('en');
   const profileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -61,7 +60,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <header className="h-16 bg-slate-900 border-b border-slate-800 px-6 flex items-center justify-between text-slate-200 sticky top-0 z-30 shadow-sm">
-      {/* Mine Selector & Period */}
+      {/* Mine Selector */}
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 shadow-sm">
           <HardHat className="w-4 h-4 text-amber-500" />
@@ -76,28 +75,10 @@ export const TopBar: React.FC<TopBarProps> = ({
             <option value="MINE-003" className="bg-slate-900 text-white">Balaghat Manganese Mine (Balaghat, MP)</option>
           </select>
         </div>
-
-        <div className="hidden xl:flex items-center gap-2 text-xs text-slate-400 bg-slate-800/40 px-3 py-1.5 rounded-lg">
-          <span>Reporting Period:</span>
-          <span className="font-semibold text-slate-200">FY 2025 – 2026 Active Shift</span>
-        </div>
       </div>
 
       {/* System Status Indicators & Action Controls */}
       <div className="flex items-center gap-3 text-xs">
-        {/* Language Switcher */}
-        <div className="hidden sm:flex items-center gap-1.5 bg-slate-800/60 px-2.5 py-1.5 rounded-lg border border-slate-700/60 text-slate-300">
-          <Globe2 className="w-3.5 h-3.5 text-slate-400" />
-          <select
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-            className="bg-transparent text-xs font-medium text-slate-200 focus:outline-none cursor-pointer"
-          >
-            <option value="en" className="bg-slate-900">EN (English)</option>
-            <option value="hi" className="bg-slate-900">HI (हिन्दी)</option>
-            <option value="mr" className="bg-slate-900">MR (मराठी)</option>
-          </select>
-        </div>
 
         {/* Live Operational Alerts Bell */}
         <div className="relative">

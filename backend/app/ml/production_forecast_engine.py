@@ -1,7 +1,10 @@
 import os
+import logging
 import joblib
 import numpy as np
 import pandas as pd
+
+logger = logging.getLogger(__name__)
 from typing import Dict, Any, List, Tuple
 from datetime import datetime, timedelta
 from scipy.stats import norm
@@ -180,9 +183,13 @@ class ProductionForecastEngine:
         and probability of missing target P(Production < Target).
         """
         if not self.models and os.path.exists(QUANTILE_MODEL_PATH):
-            saved = joblib.load(QUANTILE_MODEL_PATH)
-            self.models = saved.get("models", {})
-            self.metrics = saved.get("metrics", {})
+            try:
+                saved = joblib.load(QUANTILE_MODEL_PATH)
+                self.models = saved.get("models", {})
+                self.metrics = saved.get("metrics", {})
+            except Exception as e:
+                logger.warning(f"Could not load quantile models from {QUANTILE_MODEL_PATH}: {e}. Using resilient estimation fallback.")
+                self.models = {}
 
         records = db.query(ProductionRecord).order_by(ProductionRecord.date.asc()).all()
         if not records:

@@ -1,0 +1,67 @@
+{
+  "region_id": "maha_mp_odisha",
+  "name": "Central-Eastern India Manganese Belt (MH-MP-Odisha)",
+  "description": "Regional belt spanning the Sausar Group (Maharashtra & Madhya Pradesh) and the Iron Ore / Gangpur Groups (Odisha).",
+  "bounding_box": {
+    "min_lon": 78.5,
+    "max_lon": 86.5,
+    "min_lat": 20.0,
+    "max_lat": 23.0
+  },
+  "geographic_crs": "EPSG:4326",
+  "projected_crs": "+proj=aea +lat_1=20.75 +lat_2=22.25 +lat_0=21.5 +lon_0=82.5 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+  "projection_name": "Albers Equal Area Conic (centered at 82.5E, 21.5N)",
+  "grid_resolution_km": 1.0,
+  "adjacent_unit_buffer_km": 2.0,
+  "mine_link_radius_km": 15.0,
+  "cover_ndvi_threshold": 0.45,
+  "deduplicate_deposits_km": 1.0,
+  "pseudo_absence": {
+    "exclusion_radius_km": 25.0,
+    "n_draws": 5,
+    "negatives_per_positive": 5,
+    "random_seed": 42
+  },
+  "spatial_cv": {
+    "buffer_km": 50.0,
+    "block_size_km": 50.0,
+    "n_block_folds": 5,
+    "loro_note": "Maharashtra and Madhya Pradesh share the Sausar Belt (within-belt validation); Odisha is the independent cross-belt transfer test.",
+    "loro_groups": [
+      {
+        "group_name": "odisha",
+        "label": "Odisha (Iron Ore / Gangpur Belt — Transfer Test)",
+        "belt_relationship": "cross_belt_transfer",
+        "lon_min": 82.5
+      },
+      {
+        "group_name": "maharashtra",
+        "label": "Maharashtra (Southern Sausar Belt)",
+        "belt_relationship": "within_sausar_belt",
+        "lon_max": 82.5,
+        "lat_max": 21.62
+      },
+      {
+        "group_name": "madhya_pradesh",
+        "label": "Madhya Pradesh (Northern Sausar Belt)",
+        "belt_relationship": "within_sausar_belt",
+        "lon_max": 82.5,
+        "lat_min": 21.62
+      }
+    ]
+  },
+  "favourable_units": [
+    "Sausar Group",
+    "Iron Ore Group",
+    "Gangpur Group"
+  ],
+  "data_paths": {
+    "deposits": "data/regional/raw/maha_mp_odisha/deposits.csv",
+    "lithology": "data/regional/raw/maha_mp_odisha/lithology.geojson",
+    "lineaments": "data/regional/raw/maha_mp_odisha/lineaments.geojson",
+    "magnetics": "data/regional/raw/maha_mp_odisha/emag2_tmi.tif",
+    "gravity": "data/regional/raw/maha_mp_odisha/wgm2012_bouguer.tif",
+    "sentinel": "data/regional/raw/maha_mp_odisha/sentinel2_gee_dry_1km.tif",
+    "dem": "data/regional/raw/maha_mp_odisha/dem_srtm.tif"
+  }
+}
